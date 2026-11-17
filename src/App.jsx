@@ -18,6 +18,7 @@ import FloatingContactForm from "./components/FloatingContactForm";
 import Admin from "./admin/Admin";
 import Login from "./pages/Login";
 import ProtectedRoute from "./auth/ProtectedRoute";
+import ScrollToTop from "./components/ScrollToTop";
 gsap.registerPlugin(ScrollTrigger);
 
 function ScrollRefreshOnRouteChange() {
@@ -43,6 +44,7 @@ function App() {
       {!isAdminRoute && <Nav />}
       {!isAdminRoute && <FloatingContactForm />}
       <ScrollRefreshOnRouteChange />
+      <ScrollToTop/>
      <Routes>
   <Route path="/" element={<Home />} />
   <Route path="/about" element={<About />} />

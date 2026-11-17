@@ -8,7 +8,7 @@ import logo from '../assets/logo/imglogo.png'
 const NAV_LINKS = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
-  { label: 'Services', path:'/services' },
+  { label: 'Services', path: '/services' },
   { label: 'Gallery', path: '/gallery' },
   // { label: 'Packages', sectionId: 'packages' },
   // { label: 'Testimonials', sectionId: 'testimonials' },
@@ -204,7 +204,8 @@ const Nav = () => {
         boxShadow: scrolled ? '0 8px 24px rgba(45,28,62,0.35)' : 'none',
       }}
     >
-      <nav className="mx-auto flex h-full max-w-7xl items-center justify-between px-6 lg:px-10">
+      {/* Below 350px: tighter padding. min-[350px]: restores the original spacing. */}
+      <nav className="mx-auto flex h-full max-w-7xl items-center justify-between px-3 min-[350px]:px-6 lg:px-10">
         {/* Brand — letters animate in individually, ripple + flash gold on hover */}
         <Link
           to="/"
@@ -216,24 +217,24 @@ const Nav = () => {
         >
           {/* <FaRing size={20} style={{ color: GOLD }} /> */}
           <span
-  style={{ fontFamily: "'Cinzel Decorative', serif" }}
-  className="flex items-center text-xl tracking-tight sm:text-2xl"
->
-  <img
-    src={logo}
-    alt={`${BRAND} logo`}
-    className="mr-2 h-9 w-9 object-contain sm:h-10 sm:w-10"
-  />
-  {BRAND.split('').map((letter, i) => (
-    <span
-      key={i}
-      ref={(el) => (logoLettersRef.current[i] = el)}
-      style={{ color: i < 4 ? CREAM : GOLD, display: 'inline-block' }}
-    >
-      {letter}
-    </span>
-  ))}
-</span>
+            style={{ fontFamily: "'Cinzel Decorative', serif" }}
+            className="flex items-center text-base tracking-tight min-[350px]:text-xl sm:text-2xl"
+          >
+            <img
+              src={logo}
+              alt={`${BRAND} logo`}
+              className="mr-1 h-7 w-7 object-contain min-[350px]:mr-2 min-[350px]:h-9 min-[350px]:w-9 sm:h-10 sm:w-10"
+            />
+            {BRAND.split('').map((letter, i) => (
+              <span
+                key={i}
+                ref={(el) => (logoLettersRef.current[i] = el)}
+                style={{ color: i < 4 ? CREAM : GOLD, display: 'inline-block' }}
+              >
+                {letter}
+              </span>
+            ))}
+          </span>
           <span
             ref={logoUnderlineRef}
             className="pointer-events-none absolute -bottom-1.5 left-0 h-[1.5px] w-full scale-x-0"
@@ -292,14 +293,14 @@ const Nav = () => {
           </span>
         </Link>
 
-        {/* Mobile-only right side: a compact "Book Your Event" button sits in the header bar
-            itself (outside the full-screen menu), next to the hamburger toggle */}
-        <div className="flex items-center gap-2 lg:hidden">
+        {/* Mobile-only right side: compact "Book Your Event" button (smaller below 350px)
+            next to the hamburger */}
+        <div className="flex items-center gap-1 min-[350px]:gap-2 lg:hidden">
           <Link
             to="/contact"
             onClick={() => setIsOpen(false)}
             style={{ backgroundColor: GOLD, fontFamily: "'Space Grotesk', sans-serif", color: PURPLE_SOLID }}
-            className="inline-flex rounded-full px-4 py-2 text-xs font-semibold shadow-sm"
+            className="inline-flex whitespace-nowrap rounded-full px-2.5 py-1.5 text-[10px] font-semibold shadow-sm min-[350px]:px-4 min-[350px]:py-2 min-[350px]:text-xs"
           >
             Book Your Event
           </Link>
@@ -310,11 +311,11 @@ const Nav = () => {
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isOpen}
-            className="relative z-[60] inline-flex items-center justify-center rounded-full p-2"
+            className="relative z-[60] inline-flex items-center justify-center rounded-full p-1.5 min-[350px]:p-2"
             style={{ color: isOpen ? GOLD : CREAM }}
           >
             {isOpen ? (
-              <HiOutlineXMark size={28} />
+              <HiOutlineXMark size={26} />
             ) : (
               <span className="flex flex-col gap-1.5">
                 <span className="block h-0.5 w-6 rounded-full" style={{ backgroundColor: CREAM }} />
@@ -326,20 +327,23 @@ const Nav = () => {
         </div>
       </nav>
 
-      {/* Mobile Menu — full-screen clip-path reveal */}
+      {/* Mobile Menu — full-screen clip-path reveal (scrolls on short screens) */}
       <div
         ref={mobileMenuRef}
         style={{ display: 'none', backgroundColor: PURPLE_SOLID }}
-        className="fixed inset-0 z-50 flex-col items-center justify-center gap-2 lg:hidden"
+        className="fixed inset-0 z-50 flex-col items-center justify-center gap-2 overflow-y-auto px-4 py-24 lg:hidden"
       >
-        <ul style={{ fontFamily: "'Unbounded', sans-serif" }} className="flex flex-col items-center gap-3">
+        <ul
+          style={{ fontFamily: "'Unbounded', sans-serif" }}
+          className="flex flex-col items-center gap-2 min-[350px]:gap-3"
+        >
           {NAV_LINKS.map((link, i) => (
             <li key={link.label} ref={(el) => (mobileLinksRef.current[i] = el)}>
               {link.path ? (
                 <Link
                   to={link.path}
                   onClick={() => setIsOpen(false)}
-                  className="text-3xl font-medium tracking-tight transition-colors duration-300 sm:text-4xl"
+                  className="text-2xl font-medium tracking-tight transition-colors duration-300 min-[350px]:text-3xl sm:text-4xl"
                   style={{ color: isActive(link) ? GOLD : CREAM }}
                 >
                   {link.label}
@@ -348,7 +352,7 @@ const Nav = () => {
                 <button
                   type="button"
                   onClick={() => scrollToSection(link.sectionId)}
-                  className="text-3xl font-medium tracking-tight transition-colors duration-300 sm:text-4xl"
+                  className="text-2xl font-medium tracking-tight transition-colors duration-300 min-[350px]:text-3xl sm:text-4xl"
                   style={{ color: isActive(link) ? GOLD : CREAM }}
                 >
                   {link.label}
@@ -361,7 +365,7 @@ const Nav = () => {
           to="/contact"
           onClick={() => setIsOpen(false)}
           style={{ backgroundColor: GOLD, fontFamily: "'Space Grotesk', sans-serif", color: PURPLE_SOLID }}
-          className="mt-8 rounded-full px-8 py-3 text-sm font-semibold"
+          className="mt-6 rounded-full px-6 py-2.5 text-sm font-semibold min-[350px]:mt-8 min-[350px]:px-8 min-[350px]:py-3"
         >
           Book Your Event
         </Link>
