@@ -293,7 +293,7 @@ const Nav = () => {
           </span>
         </Link>
 
-        {/* Mobile-only right side: compact "Book Your Event" button (smaller below 350px)
+        {/* Mobile-only right side: compact "Book Event" button (text shortens below 400px)
             next to the hamburger */}
         <div className="flex items-center gap-1 min-[350px]:gap-2 lg:hidden">
           <Link
@@ -302,7 +302,8 @@ const Nav = () => {
             style={{ backgroundColor: GOLD, fontFamily: "'Space Grotesk', sans-serif", color: PURPLE_SOLID }}
             className="inline-flex whitespace-nowrap rounded-full px-2.5 py-1.5 text-[10px] font-semibold shadow-sm min-[350px]:px-4 min-[350px]:py-2 min-[350px]:text-xs"
           >
-            Book Your Event
+            <span className="min-[400px]:hidden">Book Event</span>
+            <span className="hidden min-[400px]:inline">Book Your Event</span>
           </Link>
 
           {/* Mobile Toggle */}
